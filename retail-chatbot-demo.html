@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Powered Retail Customer Service Chatbot - Live Demo">
+    <title>RetailBot - AI Customer Service Assistant | Live Demo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🛍️ RetailBot Demo</h2>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="pages/problem.html">Problem</a></li>
+                <li><a href="pages/design.html">Design</a></li>
+                <li><a href="pages/flows.html">Flows</a></li>
+                <li><a href="pages/prototype.html">Prototype</a></li>
+                <li><a href="pages/testing.html">Testing</a></li>
+                <li><a href="chatbot-demo.html">Case Study Bot</a></li>
+                <li><a href="retail-chatbot-demo.html" class="active">Retail Bot Demo</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <span class="hero-badge">🎯 Live Retail Demo</span>
+            <h1>Experience RetailBot in Action</h1>
+            <p>Interact with our AI-powered customer service chatbot handling real retail scenarios - from order tracking to returns and product inquiries!</p>
+        </div>
+    </section>
+
+    <!-- Chatbot Interface -->
+    <section class="content-section">
+        <div class="container">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                
+                <!-- Info Banner -->
+                <div style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.15)); border: 1px solid rgba(99, 102, 241, 0.4); padding: var(--spacing-lg); border-radius: 12px; margin-bottom: var(--spacing-xl); text-align: center;">
+                    <h2 style="color: var(--primary-light); margin-bottom: var(--spacing-sm); font-size: 1.75rem;">🤖 AI-Powered Retail Assistant</h2>
+                    <p style="color: var(--text-secondary); margin: 0; font-size: 1.1rem;">
+                        This chatbot simulates a real retail customer service experience. Try asking about orders, returns, products, or any customer service needs!
+                    </p>
+                    <div style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-md); justify-content: center; flex-wrap: wrap;">
+                        <div style="background: rgba(0,0,0,0.3); padding: var(--spacing-sm) var(--spacing-md); border-radius: 8px;">
+                            <strong style="color: #10b981;">✓ Instant Responses</strong>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); padding: var(--spacing-sm) var(--spacing-md); border-radius: 8px;">
+                            <strong style="color: #10b981;">✓ Smart Escalation</strong>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); padding: var(--spacing-sm) var(--spacing-md); border-radius: 8px;">
+                            <strong style="color: #10b981;">✓ 24/7 Available</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr; gap: var(--spacing-lg);">
+                    <!-- Chat Container -->
+                    <div style="background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);">
+                        <!-- Chat Header -->
+                        <div style="background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899); padding: var(--spacing-lg); color: white;">
+                            <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                                <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                                    🛍️
+                                </div>
+                                <div style="flex: 1;">
+                                    <h3 style="margin: 0; font-size: 1.5rem; font-weight: 700;">RetailBot Assistant</h3>
+                                    <p style="margin: 4px 0 0 0; font-size: 0.95rem; opacity: 0.95; display: flex; align-items: center; gap: 8px;">
+                                        <span style="display: inline-block; width: 10px; height: 10px; background: #10b981; border-radius: 50%; animation: pulse 2s infinite;"></span>
+                                        Online • Average response: 2s
+                                    </p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="font-size: 0.85rem; opacity: 0.9;">Today's Stats</div>
+                                    <div style="font-size: 1.25rem; font-weight: 700;">99.8% Uptime</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Messages -->
+                        <div id="retailChatMessages" style="padding: var(--spacing-lg); min-height: 550px; max-height: 650px; overflow-y: auto; background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); display: flex; flex-direction: column; gap: 20px;">
+                            <!-- Messages will be added here by JavaScript -->
+                        </div>
+
+                        <!-- Chat Input -->
+                        <div style="padding: var(--spacing-lg); background: var(--dark-card); border-top: 1px solid var(--dark-border); display: flex; gap: var(--spacing-sm); align-items: center;">
+                            <input type="text" id="retailUserInput" placeholder="Type your question here... (e.g., 'Where is my order?')" 
+                                style="flex: 1; background: var(--dark-bg); border: 2px solid var(--dark-border); color: var(--text-primary); padding: 14px 20px; border-radius: 28px; font-size: 1rem; font-family: var(--font-primary); outline: none; transition: all 0.3s ease;"
+                                onfocus="this.style.borderColor='var(--primary-color)'"
+                                onblur="this.style.borderColor='var(--dark-border)'"
+                                onkeypress="if(event.key==='Enter') sendRetailMessage()" />
+                            <button onclick="sendRetailMessage()" 
+                                style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border: none; padding: 14px 32px; border-radius: 28px; cursor: pointer; font-weight: 700; font-size: 1rem; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);"
+                                onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(99, 102, 241, 0.6)'"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(99, 102, 241, 0.4)'">
+                                Send ➤
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Reply Buttons -->
+                    <div>
+                        <h3 style="color: var(--text-primary); margin-bottom: var(--spacing-md); font-size: 1.25rem;">
+                            ⚡ Quick Actions - Try These Common Queries:
+                        </h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spacing-sm);">
+                            <button onclick="askRetailQuestion('I want to track my order')" class="retail-quick-btn">
+                                📦 Track My Order
+                            </button>
+                            <button onclick="askRetailQuestion('How do I return a product?')" class="retail-quick-btn">
+                                🔄 Return Process
+                            </button>
+                            <button onclick="askRetailQuestion('What are your shipping options?')" class="retail-quick-btn">
+                                🚚 Shipping Information
+                            </button>
+                            <button onclick="askRetailQuestion('Tell me about your warranty')" class="retail-quick-btn">
+                                🛡️ Warranty Details
+                            </button>
+                            <button onclick="askRetailQuestion('I need help with payment')" class="retail-quick-btn">
+                                💳 Payment Issues
+                            </button>
+                            <button onclick="askRetailQuestion('I want to speak to a human agent')" class="retail-quick-btn">
+                                👤 Talk to Human Agent
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Grid -->
+                <div style="margin-top: var(--spacing-xl); background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 16px; padding: var(--spacing-xl);">
+                    <h3 style="color: var(--text-primary); margin-bottom: var(--spacing-lg); text-align: center; font-size: 1.5rem;">
+                        ✨ Chatbot Capabilities
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-md);">
+                        <div style="background: rgba(99, 102, 241, 0.1); padding: var(--spacing-md); border-radius: 12px; border: 1px solid rgba(99, 102, 241, 0.3);">
+                            <div style="font-size: 2rem; margin-bottom: var(--spacing-xs);">📦</div>
+                            <h4 style="color: var(--primary-light); margin-bottom: var(--spacing-xs);">Order Management</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Track orders, check status, update shipping addresses</p>
+                        </div>
+                        <div style="background: rgba(139, 92, 246, 0.1); padding: var(--spacing-md); border-radius: 12px; border: 1px solid rgba(139, 92, 246, 0.3);">
+                            <div style="font-size: 2rem; margin-bottom: var(--spacing-xs);">🔄</div>
+                            <h4 style="color: var(--secondary-light); margin-bottom: var(--spacing-xs);">Returns & Refunds</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Initiate returns, check refund status, policy info</p>
+                        </div>
+                        <div style="background: rgba(236, 72, 153, 0.1); padding: var(--spacing-md); border-radius: 12px; border: 1px solid rgba(236, 72, 153, 0.3);">
+                            <div style="font-size: 2rem; margin-bottom: var(--spacing-xs);">🔍</div>
+                            <h4 style="color: var(--accent-light); margin-bottom: var(--spacing-xs);">Product Information</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Specs, availability, recommendations, comparisons</p>
+                        </div>
+                        <div style="background: rgba(16, 185, 129, 0.1); padding: var(--spacing-md); border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                            <div style="font-size: 2rem; margin-bottom: var(--spacing-xs);">💳</div>
+                            <h4 style="color: #10b981; margin-bottom: var(--spacing-xs);">Payment Support</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Payment methods, billing issues, promo codes</p>
+                        </div>
+                        <div style="background: rgba(245, 158, 11, 0.1); padding: var(--spacing-md); border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.3);">
+                            <div style="font-size: 2rem; margin-bottom: var(--spacing-xs);">⚡</div>
+                            <h4 style="color: #f59e0b; margin-bottom: var(--spacing-xs);">Smart Escalation</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Seamless handoff to human agents when needed</p>
+                        </div>
+                        <div style="background: rgba(59, 130, 246, 0.1); padding: var(--spacing-md); border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                            <div style="font-size: 2rem; margin-bottom: var(--spacing-xs);">🌐</div>
+                            <h4 style="color: #3b82f6; margin-bottom: var(--spacing-xs);">24/7 Availability</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Always online, instant responses anytime</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Back Button -->
+                <div style="text-align: center; margin-top: var(--spacing-xl);">
+                    <a href="index.html" class="btn btn-secondary" style="display: inline-block;">← Back to Case Study</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <h3>AI Chatbot Case Study</h3>
+                    <p>A professional UX/UI design project showcasing intelligent customer service automation for retail.</p>
+                </div>
+                <div class="footer-right">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="pages/problem.html">Problem</a></li>
+                        <li><a href="pages/prototype.html">Prototype</a></li>
+                        <li><a href="pages/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AI Chatbot Case Study. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Retail Chatbot JavaScript -->
+    <script src="js/retail-chatbot.js"></script>
+    <script src="js/script.js"></script>
+    
+    <style>
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .retail-quick-btn {
+            background: var(--dark-card);
+            border: 2px solid var(--dark-border);
+            color: var(--text-primary);
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: var(--font-primary);
+        }
+        
+        .retail-quick-btn:hover {
+            background: var(--dark-bg);
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            #retailChatMessages {
+                min-height: 400px !important;
+                max-height: 500px !important;
+            }
+        }
+    </style>
+</body>
+
+</html>

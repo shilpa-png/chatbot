@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive AI Chatbot Demo - Ask questions about the case study">
+    <title>AI Chatbot Demo | Interactive Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>AI Chatbot</h2>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="pages/problem.html">Problem</a></li>
+                <li><a href="pages/design.html">Design</a></li>
+                <li><a href="pages/flows.html">Flows</a></li>
+                <li><a href="pages/prototype.html">Prototype</a></li>
+                <li><a href="pages/testing.html">Testing</a></li>
+                <li><a href="pages/contact.html">Contact</a></li>
+                <li><a href="chatbot-demo.html" class="active">Try Chatbot</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <span class="hero-badge">Interactive Demo</span>
+            <h1>Try the AI Chatbot</h1>
+            <p>Ask me anything about the case study project - metrics, design, technology, or testing!</p>
+        </div>
+    </section>
+
+    <!-- Chatbot Interface -->
+    <section class="content-section">
+        <div class="container">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <!-- Info Banner -->
+                <div
+                    style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); padding: var(--spacing-md); border-radius: var(--border-radius); margin-bottom: var(--spacing-lg); text-align: center;">
+                    <h3 style="color: var(--primary-light); margin-bottom: var(--spacing-xs);">🤖 Intelligent Q&A
+                        Assistant</h3>
+                    <p style="color: var(--text-secondary); margin: 0;">
+                        This is a functional chatbot that can answer questions about the case study.
+                        Try asking about results, design approach, technology stack, or testing methodology!
+                    </p>
+                </div>
+
+                <!-- Chat Container -->
+                <div
+                    style="background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+                    <!-- Chat Header -->
+                    <div
+                        style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); padding: var(--spacing-md); color: white;">
+                        <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                            <div
+                                style="width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px;">
+                                🤖
+                            </div>
+                            <div>
+                                <h4 style="margin: 0; font-size: 1.25rem;">AI Assistant</h4>
+                                <p style="margin: 0; font-size: 0.875rem; opacity: 0.9;">Online • Always ready to help
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div id="chatMessages"
+                        style="padding: var(--spacing-md); min-height: 500px; max-height: 600px; overflow-y: auto; background: var(--dark-bg); display: flex; flex-direction: column; gap: 16px;">
+                        <!-- Messages will be added here by JavaScript -->
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div
+                        style="padding: var(--spacing-md); background: var(--dark-card); border-top: 1px solid var(--dark-border); display: flex; gap: var(--spacing-sm); align-items: center;">
+                        <input type="text" id="userInput" placeholder="Ask me anything about the case study..."
+                            style="flex: 1; background: var(--dark-bg); border: 1px solid var(--dark-border); color: var(--text-primary); padding: 12px 16px; border-radius: 24px; font-size: 1rem; font-family: var(--font-primary); outline: none;"
+                            onkeypress="if(event.key==='Enter') sendMessage()" />
+                        <button onclick="sendMessage()"
+                            style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));color: white; border: none; padding: 12px 24px; border-radius: 24px; cursor: pointer; font-weight: 600; font-size: 1rem; transition: all 0.2s ease;"
+                            onmouseover="this.style.transform='scale(1.05)'"
+                            onmouseout="this.style.transform='scale(1)'">
+                            Send ➤
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Suggested Questions -->
+                <div style="margin-top: var(--spacing-lg);">
+                    <h3 style="color: var(--text-primary); margin-bottom: var(--spacing-md);">💡 Try These Questions:
+                    </h3>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));gap: var(--spacing-sm);">
+                        <button onclick="askQuestion('What were the main results?')" class="quick-reply-btn"
+                            style="background: var(--dark-card); border: 1px solid var(--dark-border); color: var(--text-primary); padding: 12px; border-radius: 8px; cursor: pointer; text-align: left; transition: all 0.2s;">
+                            📊 What were the main results?
+                        </button>
+                        <button onclick="askQuestion('How does the chatbot work?')" class="quick-reply-btn"
+                            style="background: var(--dark-card); border: 1px solid var(--dark-border); color: var(--text-primary); padding: 12px; border-radius: 8px; cursor: pointer; text-align: left; transition: all 0.2s;">
+                            🎨 How does the chatbot work?
+                        </button>
+                        <button onclick="askQuestion('What technology was used?')" class="quick-reply-btn"
+                            style="background: var(--dark-card); border: 1px solid var(--dark-border); color: var(--text-primary); padding: 12px; border-radius: 8px; cursor: pointer; text-align: left; transition: all 0.2s;">
+                            🛠️ What technology was used?
+                        </button>
+                        <button onclick="askQuestion('Tell me about the ROI')" class="quick-reply-btn"
+                            style="background: var(--dark-card); border: 1px solid var(--dark-border); color: var(--text-primary); padding: 12px; border-radius: 8px; cursor: pointer; text-align: left; transition: all 0.2s;">
+                            💰 Tell me about the ROI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Back Button -->
+                <div style="text-align: center; margin-top: var(--spacing-xl);">
+                    <a href="index.html" class="btn btn-secondary">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <h3>AI Chatbot Case Study</h3>
+                    <p>A professional UX/UI design project showcasing intelligent customer service automation.</p>
+                </div>
+                <div class="footer-right">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="pages/problem.html">Problem</a></li>
+                        <li><a href="pages/prototype.html">Prototype</a></li>
+                        <li><a href="pages/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AI Chatbot Case Study. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot JavaScript -->
+    <script src="js/chatbot.js"></script>
+</body>
+
+</html>

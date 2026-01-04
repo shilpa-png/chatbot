@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Chatbot Flow Diagram</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .flow-container {
+            padding: var(--spacing-xl);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .flow-box {
+            background: var(--dark-card);
+            border: 2px solid var(--dark-border);
+            border-radius: 12px;
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .flow-box:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .flow-box.start {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            border-color: var(--primary-color);
+        }
+
+        .flow-box.decision {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(16, 185, 129, 0.15));
+            border-color: var(--accent-color);
+            clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+            padding: var(--spacing-lg);
+        }
+
+        .flow-box.process {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(99, 102, 241, 0.15));
+        }
+
+        .flow-box.escalation {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(239, 68, 68, 0.2));
+            border-color: #f59e0b;
+        }
+
+        .flow-box.success {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.2));
+            border-color: #10b981;
+        }
+
+        .arrow {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin: var(--spacing-sm) 0;
+        }
+
+        .branch-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .intent-card {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 12px;
+            padding: var(--spacing-md);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .intent-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .intent-card h4 {
+            color: var(--primary-light);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .pattern-list {
+            background: rgba(0, 0, 0, 0.3);
+            padding: var(--spacing-sm);
+            border-radius: 8px;
+            margin: var(--spacing-sm) 0;
+            text-align: left;
+        }
+
+        .pattern-list li {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 4px 0;
+        }
+
+        .tab-container {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--dark-card);
+            border: 2px solid var(--dark-border);
+            color: var(--text-primary);
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .example-conversation {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 4px solid var(--primary-color);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: 8px;
+        }
+
+        .user-msg {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(190, 24, 93, 0.2));
+            padding: 10px 16px;
+            border-radius: 12px 12px 4px 12px;
+            margin: 8px 0 8px auto;
+            max-width: 80%;
+            text-align: right;
+        }
+
+        .bot-msg {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            padding: 10px 16px;
+            border-radius: 12px 12px 12px 4px;
+            margin: 8px auto 8px 0;
+            max-width: 80%;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>📊 Chatbot Flow Diagram</h2>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="retail-chatbot-demo.html">Retail Demo</a></li>
+                <li><a href="chatbot-flow-diagram.html" class="active">Flow Diagram</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <span class="hero-badge">🎯 Interactive Documentation</span>
+            <h1>Chatbot Flow Design & Architecture</h1>
+            <p>Explore how the AI chatbot answers questions, troubleshoots issues, and escalates to human agents</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="content-section">
+        <div class="container">
+            <div class="flow-container">
+
+                <!-- Tab Navigation -->
+                <div class="tab-container">
+                    <button class="tab-btn active" onclick="showTab('overview')">📊 Overview</button>
+                    <button class="tab-btn" onclick="showTab('intents')">🎯 Intent Recognition</button>
+                    <button class="tab-btn" onclick="showTab('troubleshooting')">🔧 Troubleshooting</button>
+                    <button class="tab-btn" onclick="showTab('escalation')">🚨 Escalation System</button>
+                    <button class="tab-btn" onclick="showTab('examples')">💬 Examples</button>
+                </div>
+
+                <!-- Overview Tab -->
+                <div id="overview" class="tab-content active">
+                    <h2 style="color: var(--primary-light); margin-bottom: var(--spacing-lg);">Complete Chatbot Flow
+                    </h2>
+
+                    <div class="flow-box start">
+                        <h3 style="margin: 0;">🚀 User Starts Chat</h3>
+                        <p style="margin: 8px 0 0 0; color: var(--text-secondary);">Initial greeting and welcome message
+                        </p>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <h3 style="margin: 0;">💬 User Sends Message</h3>
+                        <p style="margin: 8px 0 0 0; color: var(--text-secondary);">Customer types a question or request
+                        </p>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box process">
+                        <h3 style="margin: 0;">🧠 Intent Recognition Engine</h3>
+                        <p style="margin: 8px 0 0 0; color: var(--text-secondary);">Analyzes message using pattern
+                            matching</p>
+                        <div
+                            style="margin-top: var(--spacing-sm); display: flex; gap: var(--spacing-sm); justify-content: center; flex-wrap: wrap;">
+                            <span
+                                style="background: rgba(99,102,241,0.2); padding: 6px 12px; border-radius: 16px; font-size: 0.85rem;">Identify
+                                keywords</span>
+                            <span
+                                style="background: rgba(139,92,246,0.2); padding: 6px 12px; border-radius: 16px; font-size: 0.85rem;">Match
+                                to intent</span>
+                            <span
+                                style="background: rgba(236,72,153,0.2); padding: 6px 12px; border-radius: 16px; font-size: 0.85rem;">Calculate
+                                confidence</span>
+                        </div>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box decision">
+                        <h3 style="margin: 0;">⚡ Confidence Check</h3>
+                        <p style="margin: 8px 0 0 0;">High (>70%) | Medium (40-70%) | Low (<40%)< /p>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="branch-container">
+                        <div class="flow-box success">
+                            <h3>✅ High Confidence</h3>
+                            <p style="color: var(--text-secondary);">Execute intent handler<br>Generate response<br>Show
+                                quick replies</p>
+                        </div>
+                        <div class="flow-box process">
+                            <h3>❓ Medium Confidence</h3>
+                            <p style="color: var(--text-secondary);">Ask clarifying question<br>Refine
+                                understanding<br>Try again</p>
+                        </div>
+                        <div class="flow-box escalation">
+                            <h3>🚨 Low Confidence</h3>
+                            <p style="color: var(--text-secondary);">Unable to understand<br>Escalate to
+                                human<br>Preserve context</p>
+                        </div>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box process">
+                        <h3 style="margin: 0;">😊 Sentiment Analysis</h3>
+                        <p style="margin: 8px 0 0 0; color: var(--text-secondary);">Detect Positive / Neutral / Negative
+                            sentiment</p>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box success">
+                        <h3 style="margin: 0;">📝 Display Response to User</h3>
+                        <p style="margin: 8px 0 0 0; color: var(--text-secondary);">Show typing indicator → Formatted
+                            message → Quick action buttons</p>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <h3 style="margin: 0;">🔄 Update Conversation State</h3>
+                        <p style="margin: 8px 0 0 0; color: var(--text-secondary);">Track context, sentiment, and
+                            interaction history</p>
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box">
+                        <h3 style="margin: 0;">⏳ Wait for Next Message</h3>
+                        <p style="margin: 8px 0 0 0; color: var(--text-secondary);">Ready to continue conversation...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Intent Recognition Tab -->
+                <div id="intents" class="tab-content">
+                    <h2 style="color: var(--primary-light); margin-bottom: var(--spacing-lg);">Intent Recognition System
+                    </h2>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-xl);">The chatbot recognizes
+                        12+ different intent categories using pattern matching</p>
+
+                    <div class="branch-container">
+                        <div class="intent-card">
+                            <h4>📦 Order Tracking</h4>
+                            <div class="pattern-list">
+                                <strong style="color: var(--text-primary);">Patterns:</strong>
+                                <ul>
+                                    <li>• "track my order"</li>
+                                    <li>• "where is my package"</li>
+                                    <li>• "delivery status"</li>
+                                    <li>• "shipment"</li>
+                                </ul>
+                            </div>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: var(--spacing-sm);">
+                                Shows order ID, status, tracking #, ETA</p>
+                        </div>
+
+                        <div class="intent-card">
+                            <h4>🔄 Returns & Refunds</h4>
+                            <div class="pattern-list">
+                                <strong style="color: var(--text-primary);">Patterns:</strong>
+                                <ul>
+                                    <li>• "return product"</li>
+                                    <li>• "refund"</li>
+                                    <li>• "send back"</li>
+                                    <li>• "defective"</li>
+                                </ul>
+                            </div>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: var(--spacing-sm);">
+                                Provides policy, instructions, timeline</p>
+                        </div>
+
+                        <div class="intent-card">
+                            <h4>🚚 Shipping Info</h4>
+                            <div class="pattern-list">
+                                <strong style="color: var(--text-primary);">Patterns:</strong>
+                                <ul>
+                                    <li>• "shipping options"</li>
+                                    <li>• "delivery methods"</li>
+                                    <li>• "how long"</li>
+                                    <li>• "expedited"</li>
+                                </ul>
+                            </div>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: var(--spacing-sm);">
+                                Shows Standard, Express, Overnight options</p>
+                        </div>
+
+                        <div class="intent-card">
+                            <h4>💳 Payment Support</h4>
+                            <div class="pattern-list">
+                                <strong style="color: var(--text-primary);">Patterns:</strong>
+                                <ul>
+                                    <li>• "payment"</li>
+                                    <li>• "billing"</li>
+                                    <li>• "credit card"</li>
+                                    <li>• "charge"</li>
+                                </ul>
+                            </div>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: var(--spacing-sm);">
+                                Helps with payment methods, issues, codes</p>
+                        </div>
+
+                        <div class="intent-card">
+                            <h4>🔍 Product Information</h4>
+                            <div class="pattern-list">
+                                <strong style="color: var(--text-primary);">Patterns:</strong>
+                                <ul>
+                                    <li>• "product specs"</li>
+                                    <li>• "in stock"</li>
+                                    <li>• "available"</li>
+                                    <li>• "features"</li>
+                                </ul>
+                            </div>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: var(--spacing-sm);">
+                                Provides details, availability, reviews</p>
+                        </div>
+
+                        <div class="intent-card">
+                            <h4>🛡️ Warranty Coverage</h4>
+                            <div class="pattern-list">
+                                <strong style="color: var(--text-primary);">Patterns:</strong>
+                                <ul>
+                                    <li>• "warranty"</li>
+                                    <li>• "guarantee"</li>
+                                    <li>• "broken"</li>
+                                    <li>• "repair"</li>
+                                </ul>
+                            </div>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: var(--spacing-sm);">
+                                Explains coverage, how to file claims</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting Tab -->
+                <div id="troubleshooting" class="tab-content">
+                    <h2 style="color: var(--primary-light); margin-bottom: var(--spacing-lg);">Troubleshooting Flow</h2>
+
+                    <div
+                        style="background: var(--dark-card); border: 2px solid var(--dark-border); border-radius: 16px; padding: var(--spacing-xl); margin-bottom: var(--spacing-xl);">
+                        <h3 style="color: var(--primary-light);">Example: Payment Issue Troubleshooting</h3>
+
+                        <div class="flow-box" style="margin-top: var(--spacing-lg);">
+                            <h4>Step 1: Identify Problem</h4>
+                            <p style="color: var(--text-secondary);">User: "My payment failed"</p>
+                        </div>
+
+                        <div class="arrow">↓</div>
+
+                        <div class="flow-box process">
+                            <h4>Step 2: Ask Diagnostic Questions</h4>
+                            <div style="margin-top: var(--spacing-sm); text-align: left;">
+                                <p style="color: var(--text-secondary); margin: 4px 0;">• "What error message did you
+                                    see?"</p>
+                                <p style="color: var(--text-secondary); margin: 4px 0;">• "Which payment method were you
+                                    using?"</p>
+                                <p style="color: var(--text-secondary); margin: 4px 0;">• "Have you verified card
+                                    details?"</p>
+                            </div>
+                        </div>
+
+                        <div class="arrow">↓</div>
+
+                        <div class="flow-box success">
+                            <h4>Step 3: Provide Solutions</h4>
+                            <div style="margin-top: var(--spacing-sm); text-align: left;">
+                                <p style="color: var(--text-secondary); margin: 4px 0;">✓ Try different payment method
+                                </p>
+                                <p style="color: var(--text-secondary); margin: 4px 0;">✓ Contact bank to authorize</p>
+                                <p style="color: var(--text-secondary); margin: 4px 0;">✓ Clear browser cache</p>
+                                <p style="color: var(--text-secondary); margin: 4px 0;">✓ Use PayPal or Apple Pay</p>
+                            </div>
+                        </div>
+
+                        <div class="arrow">↓</div>
+
+                        <div class="flow-box decision">
+                            <h4>Step 4: Follow-up</h4>
+                            <p>Issue Resolved? | Still Having Problems?</p>
+                        </div>
+
+                        <div
+                            style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin-top: var(--spacing-md);">
+                            <div class="flow-box success">
+                                <h4>✅ Resolved</h4>
+                                <p style="color: var(--text-secondary);">Thank user, offer additional help</p>
+                            </div>
+                            <div class="flow-box escalation">
+                                <h4>🚨 Still Issues</h4>
+                                <p style="color: var(--text-secondary);">Escalate to payment specialist</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Escalation Tab -->
+                <div id="escalation" class="tab-content">
+                    <h2 style="color: var(--primary-light); margin-bottom: var(--spacing-lg);">Smart Escalation System
+                    </h2>
+
+                    <p style="color: var(--text-secondary); margin-bottom: var(--spacing-xl);">The chatbot automatically
+                        escalates to human agents under 5 specific conditions:</p>
+
+                    <div class="branch-container">
+                        <div
+                            style="background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.15)); border: 2px solid var(--primary-color); border-radius: 12px; padding: var(--spacing-lg);">
+                            <h3 style="color: var(--primary-light);">🗣️ Trigger 1: User Request</h3>
+                            <p style="color: var(--text-secondary); margin-top: var(--spacing-sm);">User explicitly asks
+                                for human help</p>
+                            <div class="pattern-list">
+                                <ul>
+                                    <li>"Talk to a human"</li>
+                                    <li>"Speak with agent"</li>
+                                    <li>"Real person please"</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: linear-gradient(135deg, rgba(236,72,153,0.15), rgba(190,24,93,0.15)); border: 2px solid var(--accent-color); border-radius: 12px; padding: var(--spacing-lg);">
+                            <h3 style="color: var(--accent-light);">📊 Trigger 2: Low Confidence</h3>
+                            <p style="color: var(--text-secondary); margin-top: var(--spacing-sm);">Bot confidence score
+                                < 70%</p>
+                                    <div class="pattern-list">
+                                        <ul>
+                                            <li>Intent unclear</li>
+                                            <li>Ambiguous request</li>
+                                            <li>No pattern match</li>
+                                        </ul>
+                                    </div>
+                        </div>
+
+                        <div
+                            style="background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(217,119,6,0.15)); border: 2px solid #f59e0b; border-radius: 12px; padding: var(--spacing-lg);">
+                            <h3 style="color: #f59e0b;">🔄 Trigger 3: Failed Attempts</h3>
+                            <p style="color: var(--text-secondary); margin-top: var(--spacing-sm);">3+ unresolved
+                                queries in a row</p>
+                            <div class="pattern-list">
+                                <ul>
+                                    <li>User keeps rephrasing</li>
+                                    <li>Multiple failed resolutions</li>
+                                    <li>Increasing frustration</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(220,38,38,0.15)); border: 2px solid #ef4444; border-radius: 12px; padding: var(--spacing-lg);">
+                            <h3 style="color: #ef4444;">😡 Trigger 4: Negative Sentiment</h3>
+                            <p style="color: var(--text-secondary); margin-top: var(--spacing-sm);">Angry or frustrated
+                                customer detected</p>
+                            <div class="pattern-list">
+                                <ul>
+                                    <li>"Angry", "frustrated"</li>
+                                    <li>"Terrible", "awful"</li>
+                                    <li>"This is ridiculous"</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(124,58,237,0.15)); border: 2px solid var(--secondary-color); border-radius: 12px; padding: var(--spacing-lg);">
+                            <h3 style="color: var(--secondary-light);">⚙️ Trigger 5: Complex Issues</h3>
+                            <p style="color: var(--text-secondary); margin-top: var(--spacing-sm);">Requires human
+                                judgment</p>
+                            <div class="pattern-list">
+                                <ul>
+                                    <li>Billing disputes</li>
+                                    <li>Legal matters</li>
+                                    <li>Account security</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="margin-top: var(--spacing-xl); background: var(--dark-card); border: 2px solid #10b981; border-radius: 16px; padding: var(--spacing-xl);">
+                        <h3 style="color: #10b981; margin-bottom: var(--spacing-md);">🚀 Escalation Process</h3>
+                        <div class="flow-box escalation">
+                            <p>Bot notifies user about transfer</p>
+                        </div>
+                        <div class="arrow">↓</div>
+                        <div class="flow-box process">
+                            <p>Shows queue position & wait time</p>
+                        </div>
+                        <div class="arrow">↓</div>
+                        <div class="flow-box process">
+                            <p>Packages full conversation context</p>
+                        </div>
+                        <div class="arrow">↓</div>
+                        <div class="flow-box success">
+                            <p>👤 Human agent joins with full briefing</p>
+                        </div>
+                        <div class="arrow">↓</div>
+                        <div class="flow-box success">
+                            <p style="font-weight: 700; color: #10b981;">✅ Seamless handoff - No info repetition needed!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Examples Tab -->
+                <div id="examples" class="tab-content">
+                    <h2 style="color: var(--primary-light); margin-bottom: var(--spacing-lg);">Real Conversation
+                        Examples</h2>
+
+                    <div class="example-conversation">
+                        <h3 style="color: var(--primary-light); margin-bottom: var(--spacing-md);">📦 Example 1: Order
+                            Tracking</h3>
+
+                        <div class="user-msg">
+                            <strong>User:</strong> "I want to track my order"
+                        </div>
+
+                        <div class="bot-msg">
+                            <strong>Bot:</strong> 📦 Order Tracking Information<br><br>
+                            Order ID: ORD-2024-8521<br>
+                            Item: Wireless Headphones<br>
+                            Status: In Transit ✅<br>
+                            Tracking #: TRK123456789<br>
+                            Expected Delivery: 2 days
+                        </div>
+
+                        <div class="user-msg">
+                            <strong>User:</strong> "Can I change the delivery address?"
+                        </div>
+
+                        <div class="bot-msg">
+                            <strong>Bot:</strong> I can help you update the shipping address for order
+                            ORD-2024-8521.<br>
+                            Please provide the new address and I'll arrange this with the carrier.
+                        </div>
+
+                        <p style="color: #10b981; margin-top: var(--spacing-md); font-weight: 600;">✅ Context Preserved
+                            - Bot remembered the order number!</p>
+                    </div>
+
+                    <div class="example-conversation">
+                        <h3 style="color: var(--primary-light); margin-bottom: var(--spacing-md);">🚨 Example 2:
+                            Escalation Scenario</h3>
+
+                        <div class="user-msg">
+                            <strong>User:</strong> "My package never arrived, this is ridiculous!"
+                        </div>
+
+                        <div class="bot-msg">
+                            <strong>Bot:</strong> I sincerely apologize for this frustration. I'm connecting you with a
+                            senior specialist who can investigate immediately.
+                        </div>
+
+                        <div class="bot-msg" style="border-left: 4px solid #f59e0b;">
+                            <strong>System:</strong> 🚀 Connecting to Human Agent...<br>
+                            Position in queue: #1 (Priority)<br>
+                            Estimated wait: < 1 minute </div>
+
+                                <div class="bot-msg" style="border-left: 4px solid #10b981;">
+                                    <strong>👤 Agent Sarah:</strong> Hi! I see your package shows delivered but you
+                                    haven't received it. I'm escalating this to our carrier immediately and processing a
+                                    replacement today. You'll have it by tomorrow.
+                                </div>
+
+                                <div class="user-msg">
+                                    <strong>User:</strong> "Thank you so much!"
+                                </div>
+
+                                <p style="color: #10b981; margin-top: var(--spacing-md); font-weight: 600;">✅ Negative
+                                    Sentiment Detected → Priority Escalation → Quick Resolution!</p>
+                        </div>
+
+                        <div class="example-conversation">
+                            <h3 style="color: var(--primary-light); margin-bottom: var(--spacing-md);">🔧 Example 3:
+                                Troubleshooting</h3>
+
+                            <div class="user-msg">
+                                <strong>User:</strong> "My payment keeps failing"
+                            </div>
+
+                            <div class="bot-msg">
+                                <strong>Bot:</strong> I'm sorry your payment didn't go through. Let me help troubleshoot
+                                this.<br><br>
+                                💡 Solutions to try:<br>
+                                ✓ Verify card details are correct<br>
+                                ✓ Check if card has sufficient funds<br>
+                                ✓ Contact bank to authorize transaction<br>
+                                ✓ Try PayPal or Apple Pay instead
+                            </div>
+
+                            <div class="user-msg">
+                                <strong>User:</strong> "I tried another card and it worked!"
+                            </div>
+
+                            <div class="bot-msg">
+                                <strong>Bot:</strong> Excellent! 🎉 I'm glad we got that resolved.<br>
+                                Your order is now confirmed. Is there anything else I can help you with?
+                            </div>
+
+                            <p style="color: #10b981; margin-top: var(--spacing-md); font-weight: 600;">✅ Problem
+                                Identified → Solutions Provided → Issue Resolved!</p>
+                        </div>
+                    </div>
+
+                    <!-- Back Button -->
+                    <div style="text-align: center; margin-top: var(--spacing-xl);">
+                        <a href="index.html" class="btn btn-secondary" style="margin-right: var(--spacing-md);">← Back
+                            to Home</a>
+                        <a href="retail-chatbot-demo.html" class="btn btn-primary">Try Live Demo →</a>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <h3>AI Chatbot Flow Design</h3>
+                    <p>Complete documentation of chatbot architecture and conversation flows</p>
+                </div>
+                <div class="footer-right">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="CHATBOT_FLOW_DESIGN.md">Flow Design Document</a></li>
+                        <li><a href="RETAILBOT_README.md">Chatbot README</a></li>
+                        <li><a href="PROJECT_SUMMARY.md">Project Summary</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AI Chatbot Case Study. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Mark button as active
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
